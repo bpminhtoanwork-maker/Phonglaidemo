@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Homestay Manager Pro - R1 to R10</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div id="auth-overlay" class="overlay">
+        <div class="auth-box">
+            <h2 id="auth-title">ĐĂNG NHẬP HỆ THỐNG</h2>
+            <input type="tel" id="auth-phone" placeholder="Số điện thoại" required>
+            <input type="password" id="auth-pass" placeholder="Mật khẩu" required>
+            <button onclick="handleAuth()" id="auth-btn">Vào Hệ Thống</button>
+            <p id="auth-switch">Chưa có tài khoản? <a href="#" onclick="switchAuth(true)">Đăng ký</a></p>
+            <p id="auth-msg" style="color:red; margin-top:10px;"></p>
+        </div>
+    </div>
+
+    <div id="main-content" class="container" style="display:none">
+        <header>
+            <h1>HOMESTAY MANAGER</h1>
+            <nav class="tabs">
+                <button class="tab-btn active" onclick="openTab('input-tab')">Nhập Booking</button>
+                <button class="tab-btn" onclick="openTab('report-tab')">Xem Số Liệu</button>
+                <button onclick="logout()" class="logout-btn">Đăng xuất</button>
+            </nav>
+        </header>
+
+        <div id="input-tab" class="tab-content active">
+            <div class="card">
+                <h2>➕ Thông Tin Đặt Phòng</h2>
+                <form id="bookingForm">
+                    <input type="hidden" id="editIndex" value="-1">
+                    <div class="input-group">
+                        <input type="text" id="guestName" placeholder="Tên khách hàng" required>
+                        <input type="tel" id="guestPhone" placeholder="Số điện thoại" required>
+                    </div>
+                    <div class="input-group">
+                        <select id="roomNumber" required>
+                            <option value="">Chọn phòng</option>
+                            <script>for(let i=1;i<=10;i++) document.write(`<option value="R${i}">Phòng R${i}</option>`);</script>
+                        </select>
+                        <label>Check-in: <input type="date" id="checkIn" required></label>
+                        <label>Check-out: <input type="date" id="checkOut" required></label>
+                    </div>
+                    <div class="input-group">
+                        <input type="number" id="manualPrice" placeholder="Nhập giá/đêm nếu muốn điền tay (để trống để tự tính)">
+                        <button type="submit" id="submitBtn" class="save-btn">Lưu Đặt Phòng</button>
+                    </div>
+                    <p id="pricePreview" style="color: var(--blue); font-weight: bold; margin-top: 10px;"></p>
+                </form>
+            </div>
+        </div>
+
+        <div id="report-tab" class="tab-content">
+            <div class="stats-grid">
+                <div class="card stat-card"><h3>Tổng Booking</h3><b id="totalB">0</b></div>
+                <div class="card stat-card"><h3>Doanh Thu</h3><b id="totalR">0đ</b></div>
+                <div class="card stat-card"><h3>Lấp Phòng</h3><b id="totalO">0%</b></div>
+            </div>
+            <div class="card chart-box"><canvas id="myChart"></canvas></div>
+            <div class="card table-card">
+                <div class="table-header" style="display:flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+                    <h2>Chi Tiết Khách Trong Tháng</h2>
+                    <select id="filterDate" onchange="updateUI()" style="width: 250px;">
+                        <option value="all">Tất cả trong tháng</option>
+                        <option value="today">🔥 Khách đang ở hôm nay</option>
+                    </select>
+                </div>
+                <table id="bookingTable">
+                    <thead>
+                        <tr>
+                            <th>Phòng</th>
+                            <th>Khách Hàng</th>
+                            <th>Thời gian</th>
+                            <th>Số đêm</th>
+                            <th>Tổng tiền</th>
+                            <th>Thao tác</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
